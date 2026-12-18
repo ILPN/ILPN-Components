@@ -1,12 +1,13 @@
 import {Injectable} from '@angular/core';
-import {Trace} from '../model/trace';
-import {LogEvent} from '../model/logEvent';
-import {Lifecycle} from '../model/lifecycle';
+import {Trace} from '../../model/trace';
+import {LogEvent} from '../../model/logEvent';
+import {Lifecycle} from '../../model/lifecycle';
+import {Parser} from "../../../../utility/parsing/parser";
 
 @Injectable({
     providedIn: 'root'
 })
-export class XesLogParserService {
+export class XesLogParserService implements Parser<Array<Trace>>  {
 
     constructor() {
     }
