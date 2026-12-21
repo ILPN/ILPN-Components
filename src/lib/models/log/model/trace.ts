@@ -8,7 +8,15 @@ export class Trace implements EditableStringSequence {
     public description?: string;
     public frequency?: number;
 
-    constructor() {
+    constructor();
+    constructor(events: Array<LogEvent>, frequency?: number);
+    constructor(events?: Array<LogEvent>, frequency?: number) {
+        if (events) {
+            this.events = [...events];
+            if (frequency !== undefined) {
+                this.frequency = frequency;
+            }
+        }
     }
 
     get eventNames(): Array<string> {
